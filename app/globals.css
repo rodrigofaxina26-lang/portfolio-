@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── DARK THEME (default) ─── */
+:root {
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  /* Foreground text */
+  --fg1: #fafafa;
+  --fg2: #a1a1aa;
+  --fg3: #71717a;
+  --fg4: #52525b;
+  --fg5: #3f3f46;
+
+  /* Backgrounds */
+  --canvas1: #050505;
+  --canvas2: #0f0f0f;
+  --canvas3: #161616;
+  --canvas4: #1c1c1c;
+
+  /* Overlays (surface fills) */
+  --overlay1: rgba(255, 255, 255, 0.02);
+  --overlay2: rgba(255, 255, 255, 0.03);
+  --overlay3: rgba(255, 255, 255, 0.05);
+
+  /* Borders */
+  --stroke1: rgba(255, 255, 255, 0.06);
+  --stroke2: rgba(255, 255, 255, 0.10);
+  --stroke3: rgba(255, 255, 255, 0.16);
+  --stroke4: rgba(255, 255, 255, 0.22);
+
+  /* Accent */
+  --blue: #3b82f6;
+}
+
+/* ─── LIGHT THEME ─── */
+[data-theme="light"] {
+  --fg1: #0d1117;
+  --fg2: #374151;
+  --fg3: #6b7280;
+  --fg4: #9ca3af;
+  --fg5: #d1d5db;
+
+  --canvas1: #f5f6f7;
+  --canvas2: #ffffff;
+  --canvas3: #f0f1f2;
+  --canvas4: #e8e9ea;
+
+  --overlay1: rgba(0, 0, 0, 0.025);
+  --overlay2: rgba(0, 0, 0, 0.04);
+  --overlay3: rgba(0, 0, 0, 0.06);
+
+  --stroke1: rgba(0, 0, 0, 0.07);
+  --stroke2: rgba(0, 0, 0, 0.11);
+  --stroke3: rgba(0, 0, 0, 0.16);
+  --stroke4: rgba(0, 0, 0, 0.22);
+}
+
+/* ─── BASE ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas1);
+  color: var(--fg1);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--canvas1); }
+::-webkit-scrollbar-thumb { background: var(--stroke2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--stroke3); }
+
+/* ─── SELECTION ─── */
+::selection { background: rgba(59, 130, 246, 0.3); color: var(--fg1); }
+
+/* ─── FOCUS ─── */
+*:focus-visible { outline: 2px solid rgba(59, 130, 246, 0.6); outline-offset: 2px; }
+
+/* ─── TRANSITIONS ─── */
+a, button { transition: all 0.2s ease; }
+
+/* ─── SECTION PADDING ─── */
+.section-padding { padding-top: 6rem; padding-bottom: 6rem; }
+@media (max-width: 768px) { .section-padding { padding-top: 4rem; padding-bottom: 4rem; } }
+
+/* ─── GLASS ─── */
+.glass {
+  background: var(--overlay2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--stroke1);
+}
+.glass-strong {
+  background: var(--overlay3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--stroke2);
+}
+
+/* ─── GRADIENT TEXT ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--fg1) 0%, var(--fg3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-brand {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── DOT / LINE GRID ─── */
+.dot-grid {
+  background-image: radial-gradient(var(--stroke2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.line-grid {
+  background-image:
+    linear-gradient(var(--stroke1) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stroke1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── LIGHT MODE: hero orbs ─── */
+[data-theme="light"] .hero-orb-blue { background: rgba(59,130,246,0.08); }
+[data-theme="light"] .hero-orb-purple { background: rgba(139,92,246,0.08); }
+
+/* ─── LIGHT MODE: card shadow ─── */
+[data-theme="light"] .card-shadow {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-30px) rotate(5deg); }
+  66% { transform: translateY(-15px) rotate(-3deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
